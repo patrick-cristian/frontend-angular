@@ -4,11 +4,12 @@ import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
 import { CreateBlogComponent } from './components/create-blog/create-blog.component';
 import { authGuard } from './auth/auth.guard';
+import { UploadImageComponent } from './components/upload-image/upload-image.component';
 
 export const routes: Routes = [
     {
         path: "",
-        component: HomeComponent,
+        component: UploadImageComponent,
     },
     {
         path: "login",
