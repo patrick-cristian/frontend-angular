@@ -1,0 +1,17 @@
+<div>
+    <form (ngSubmit)="upload()">
+        <div>
+            <label for="title">Title: </label>
+            <input type="text" id="title" [(ngModel)]="formData.title" name="title" required>
+        </div>
+        <div>
+            <label for="content">Content: </label>
+            <input type="text" id="content" [(ngModel)]="formData.content" name="content" required>
+        </div>
+        <div>
+            <label for="file">File: </label>
+            <input type="file" id="file" name="file" (change)="onFileSelected($event)">
+        </div>
+        <button type="submit" name="upload">Upload</button>
+    </form>
+</div>
