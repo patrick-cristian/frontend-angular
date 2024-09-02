@@ -1,0 +1,25 @@
+<div>
+  <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+    <input id="name" type="text" formControlName="name">
+    <button class="button" type="submit">Add category</button>
+  </form>
+
+  <div class="card">
+    <p-table [columns]="columns" [value]="categories" [tableStyle]="{ 'min-width': '20rem' }">
+      <ng-template pTemplate="header" let-columns>
+        <tr>
+          <th *ngFor="let col of columns">
+            {{ col.header }}
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body">
+        <tr *ngFor="let cat of categories">
+          <td *ngFor="let col of columns">
+            {{ cat.name}}
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
