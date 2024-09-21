@@ -6,11 +6,14 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class ArticleService {
-  private readonly API_URL = 'http://localhost:8111';
+  private readonly API_URL = 'http://localhost:8080';
 
   constructor(private http: HttpClient) {}
 
-  getArticles(): Observable<any> {
-    return this.http.get(`${this.API_URL}/api/blogs`);
+  getArticles(category:string): Observable<any> {
+    let params = {
+      category: category
+    }
+    return this.http.get(`${this.API_URL}/api/blogs`, {params: params});
   }
 }

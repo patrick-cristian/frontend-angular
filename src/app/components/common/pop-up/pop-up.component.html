@@ -1,0 +1,10 @@
+<div>
+    <span class="p-text-secondary block mb-5">Update your information.</span>
+    <div *ngFor="let header of headers" class="flex align-items-center gap-3 mb-3">
+        <label *ngIf="header.allowModify" for="header.headerMapping" class="font-semibold w-6rem">{{header.headerName}}</label>
+        <input *ngIf="header.allowModify" pInputText id="header.headerMapping" class="flex-auto" autocomplete="off" />
+    </div>
+    <div class="flex justify-content-end gap-2">
+        <p-button label="Save" (onClick)="save()" />
+    </div>
+</div>
