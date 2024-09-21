@@ -1,3 +1,5 @@
 export interface Column {
-  header:string
+  headerName:string,
+  headerMapping:string,
+  allowModify: boolean
 }

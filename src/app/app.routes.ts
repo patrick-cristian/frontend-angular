@@ -1,16 +1,16 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './components/home/home.component';
-import { LoginComponent } from './components/login/login.component';
-import { RegisterComponent } from './components/register/register.component';
+import { LoginComponent } from './pages/login/login.component';
+import { RegisterComponent } from './pages/register/register.component';
 import { CreateBlogComponent } from './components/create-blog/create-blog.component';
 import { authGuard } from './auth/auth.guard';
-import { UploadImageComponent } from './components/upload-image/upload-image.component';
 import {AddCategoryComponent} from "./components/add-category/add-category.component";
+import { AboutUsComponent } from './pages/about-us/about-us.component';
+import { HomeComponent } from './pages/home/home.component';
 
 export const routes: Routes = [
     {
-        path: "",
-        component: UploadImageComponent,
+        path: "home",
+        component: HomeComponent,
     },
     {
         path: "login",
@@ -28,5 +28,13 @@ export const routes: Routes = [
     {
       path: "add-category",
       component: AddCategoryComponent
+    },
+    {
+        path: "about-us",
+        component: AboutUsComponent
+    },
+    {
+        path: '**',
+        redirectTo: 'home'
     }
 ];

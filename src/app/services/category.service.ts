@@ -7,14 +7,18 @@ import {Categories, CategoryPayload} from "../module/categories";
   providedIn: 'root'
 })
 export class CategoryService {
-  private readonly API_URL = `http://localhost:8080`
+  private readonly API_URL = `http://localhost:8080/api/categories`
   constructor(private http: HttpClient) {}
 
   getCategories(): Observable<any> {
-    return this.http.get(`${this.API_URL}/api/categories`);
+    return this.http.get(`${this.API_URL}`);
   }
 
   saveCategories(category: CategoryPayload): Observable<any> {
-    return this.http.post(`${this.API_URL}/api/categories`,category)
+    return this.http.post(`${this.API_URL}`,category);
+  }
+
+  deleteCategories(id:number) : Observable<any> {
+    return this.http.delete(`${this.API_URL}/${id}`);
   }
 }

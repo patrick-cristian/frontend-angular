@@ -69,7 +69,6 @@ export class UploadImageComponent implements OnInit{
   }
 
   navigateToAddCategory() {
-    console.log("clicked on navigate")
     this.router.navigate(["add-category"])
   }
 }

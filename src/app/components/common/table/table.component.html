@@ -1,0 +1,22 @@
+<div class="row">
+    <div class="col-md-12">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th *ngFor="let header of headers">{{ header.headerName }}</th> 
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let row of rows">
+                    <td *ngFor="let header of headers">
+                        {{row[header.headerMapping]}}
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" (click)="edit(row)"> Edit</button>
+                        <button class="btn btn-sm btn-secondary" (click)="delete(row)"> Delete </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
