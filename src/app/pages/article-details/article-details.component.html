@@ -1,0 +1,24 @@
+<div class="container">
+    <div class="d-flex flex-row back">
+
+    </div>
+
+    <div class="article-details">
+        <div class="d-flex flex-row information">
+            <span *ngFor="let category of article.categories">{{category.name}}</span>
+            <span>{{article.date}}</span>
+        </div>
+        <div class="article-title">
+            {{article.title}}
+        </div>
+
+        <div class="article author">
+            <img class="author-image" src="https://material.angular.io/assets/img/examples/shiba2.jpg"/>
+            <span class="author-name"></span>
+        </div>
+        <div class="content">
+            <img class="content-image" src="https://material.angular.io/assets/img/examples/shiba2.jpg"/>
+            <p>{{article.content}}</p>
+        </div>
+    </div>
+</div>

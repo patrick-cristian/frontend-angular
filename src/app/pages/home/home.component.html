@@ -1,8 +1,19 @@
-<div class="d-flex flex-row category">
-    <a *ngFor="let c of categories; index as i" class="category-pill rounded-pill" routerLink="/home" [queryParams]="{category: c.name}" [class.active]="category === categories[i].name">
-        <span class="category-text">{{c.name}}</span>
-    </a>
+<div class="d-flex flex-column">
+    <button type="button" (click)="openModal()" class="btn btn-primary blog-button">
+        <img class="button-img" src="/plus.png"/>
+    </button>
+    <div class="d-flex flex-row category">
+        <a *ngFor="let c of categories; index as i" class="category-pill rounded-pill" routerLink="/home" [queryParams]="{category: c.name}" [class.active]="category === categories[i].name">
+            <span class="category-text">{{c.name}}</span>
+        </a>
+    </div>
+    <div class="d-flex flex-row articles">
+        <app-article *ngFor="let article of articles" [article]="article"></app-article>
+    </div>
+
+    <ng-template #template>
+        <app-create-blog></app-create-blog>
+    </ng-template>
 </div>
-<div class="d-flex flex-row articles">
-    <app-article *ngFor="let a of articles" />
-</div>r54
+
+<app-modal *ngIf="isModalVisible" (close)="closeModal()"></app-modal>

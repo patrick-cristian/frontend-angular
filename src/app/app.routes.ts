@@ -2,10 +2,11 @@ import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { CreateBlogComponent } from './components/create-blog/create-blog.component';
-import { authGuard } from './auth/auth.guard';
 import {AddCategoryComponent} from "./components/add-category/add-category.component";
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { HomeComponent } from './pages/home/home.component';
+import { ArticleDetailsComponent } from './pages/article-details/article-details.component';
+import { UploadImageComponent } from './components/upload-image/upload-image.component';
 
 export const routes: Routes = [
     {
@@ -23,7 +24,7 @@ export const routes: Routes = [
     {
         path: "create-blog",
         component: CreateBlogComponent,
-        canActivate: [authGuard]
+        // canActivate: [authGuard]
     },
     {
       path: "add-category",
@@ -32,6 +33,14 @@ export const routes: Routes = [
     {
         path: "about-us",
         component: AboutUsComponent
+    },
+    {
+        path: "details",
+        component: ArticleDetailsComponent
+    },
+    {
+        path: "upload-image",
+        component: UploadImageComponent
     },
     {
         path: '**',

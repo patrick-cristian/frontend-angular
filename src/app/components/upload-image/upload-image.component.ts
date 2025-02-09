@@ -31,7 +31,7 @@ export class UploadImageComponent implements OnInit{
     author: '',
     date: '',
     excerpt: '',
-    image: '',
+    image: null,
   };
 
   constructor(private service: BlogService, private categoriesService : CategoryService, private router: Router) { }
@@ -47,7 +47,7 @@ export class UploadImageComponent implements OnInit{
       const reader = new FileReader();
       reader.readAsDataURL(this.selectedFile);
       reader.onload = () => {
-        this.formData.image = (reader.result as string).split(',')[1];
+        this.formData.image = null;
 
         console.log((reader.result as string).split(',')[1].length);
         console.log(reader.result);

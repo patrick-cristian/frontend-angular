@@ -7,11 +7,15 @@ import { Blog } from '../module/blog';
   providedIn: 'root'
 })
 export class BlogService {
-  private readonly API_URL = 'http://localhost:8111';
+  private readonly API_URL = 'http://localhost:8080';
 
   constructor(private http: HttpClient) { }
 
   saveBlog(blog: Blog): Observable<any> {
     return this.http.post(`${this.API_URL}/api/blogs`, blog);
+  }
+
+  getArticleById(id: number):Observable<any> {
+    return this.http.get(`${this.API_URL}/api/blogs/details?id=${id}`);
   }
 }
