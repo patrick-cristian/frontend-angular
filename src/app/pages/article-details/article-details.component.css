@@ -8,3 +8,76 @@
     height: 50px;
     border-radius: 90px;
 }
+
+.related-articles {
+    h2 {
+        margin-bottom: 24px;
+    }
+
+    .related-articles-row {
+        display: flex;
+        justify-content: center;
+    }
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 16px;
+
+
+    .article-image-container {
+        overflow: hidden;
+        margin-bottom: 20px;
+
+        .article-image {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+        }
+    }
+
+    .article {
+        .category {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: gray;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-top: 16px;
+        }
+
+        .author-info {
+            margin-top: 20px;
+        }
+
+        .author {
+            margin: 8px 0;
+            font-style: italic;
+            margin-left: 15px;
+        }
+
+        .content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+
+            blockquote {
+                border-left: 4px solid #ddd;
+                padding-left: 16px;
+                font-style: italic;
+                color: gray;
+            }
+        }
+    }
+
+    div:has(> blockquote) {
+        background-color: #ededed;
+        margin: 10px auto;
+        padding: 15px;
+        border-radius: 5px;
+      }
+}

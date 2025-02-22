@@ -53,7 +53,7 @@ export class UploadImageComponent implements OnInit{
         console.log(reader.result);
 
         console.log("MY SELECTED CATEGORY",this.selectedCategories);
-        this.service.saveBlog(this.formData).subscribe((response) => {
+        this.service.saveBlog(null).subscribe((response) => {
 
           console.log(response);
 

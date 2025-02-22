@@ -23,7 +23,6 @@ export class ArticleComponent implements OnInit {
   }
 
   navigateToDetailsPage(id: number) {
-    console.log("NAVIGATING TO:", id);
     this.router.navigate(['/details'], {queryParams: {id: id}})
   }
 }

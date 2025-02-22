@@ -41,7 +41,7 @@ export class ModalComponent implements OnInit{
       const file = input.files[0];
       const reader = new FileReader();
       reader.onload = () => {
-        this.selectedFile = (reader.result as string).split(',')[1];
+        this.selectedFile = input.files[0];
       }
       reader.readAsDataURL(file);
     }
@@ -49,16 +49,20 @@ export class ModalComponent implements OnInit{
 
   submitForm(): void {
     if (this.form.valid) {
-      const blog: Blog = {
-        title:this.form.value.title,
-        content:this.form.value.text,
-        author:'sdfdsf',
-        image: Array.from(this.selectedFile),
-        excerpt:this.form.value.excerpt,
-        categories: [this.form.value.category]
-      }
-      console.log('BLOG TO SEE', blog);
-      this.blogService.saveBlog(blog).subscribe(data=>{
+      const formData = new FormData();
+      formData.append('blog', new Blob([JSON.stringify(
+        {
+          title:this.form.value.title,
+          content:this.form.value.text,
+          author:'sdfdsf',
+          excerpt:this.form.value.excerpt,
+          categories: [this.form.value.category]
+        }
+      )])); 
+      
+      formData.append('image', this.selectedFile);
+
+      this.blogService.saveBlog(formData).subscribe(data=>{
         this.closeModal();
       })
     }

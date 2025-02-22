@@ -9,6 +9,7 @@ import { ActivatedRoute, Route, RouterLink } from '@angular/router';
 import { CreateBlogComponent } from '../../components/create-blog/create-blog.component';
 import { ModalComponent } from '../../components/modal/modal.component';
 import e from 'express';
+import { BlogService } from '../../services/blog.service';
 
 @Component({
   selector: 'app-home',
@@ -30,7 +31,7 @@ export class HomeComponent implements OnInit {
   isModalVisible = false;
 
 
-  constructor(private articleService: ArticleService, private categoriService: CategoryService, private route: ActivatedRoute) {
+  constructor(private articleService: BlogService, private categoriService: CategoryService, private route: ActivatedRoute) {
     route.queryParamMap.subscribe(params => {
       this.category = params.get('category');
       this.fetchArticle(this.category)

@@ -1,4 +1,4 @@
-<div class="container">
+<!-- <div class="container">
     <div class="d-flex flex-row back">
 
     </div>
@@ -21,4 +21,43 @@
             <p>{{article.content}}</p>
         </div>
     </div>
+</div> -->
+
+
+<div class="container">
+    <main>
+        <section class="article mt-4">
+            <p class="category">Photography</p>
+            <h1 class="title"> This is the article name - headline lorem ipsum</h1>
+            <div class="author-info d-flex flex-row">
+                <div class="image-container">
+                    <img src="https://material.angular.io/assets/img/examples/shiba2.jpg" class="author-image">
+                </div>
+                <p class="author"> Name LastName</p>
+            </div>
+            <div class="content mt-3">
+                <div class="article-image-container">
+                    <img [src]="aritcleImage" class="article-image">
+                </div>
+                <p>
+                    As someone who has spent a lifetime immersed in the arts, culture, and politics, I, Corneliu Vadim Tudor, find it necessary to acknowledge the unparalleled talent of Marshall Mathers, known to the world as Eminem. Despite coming from vastly different backgrounds, I have developed a deep respect for Eminem's artistry and his contributions to the music industry. Here are the reasons why I consider Eminem to be the best rapper of our time.
+                </p>
+                <div>
+                <blockquote cite="https://www.huxley.net/bnw/four.html">
+                    <p>Words can be like X-rays, if you use them properly—they’ll go through anything. You read and you’re pierced.</p>
+                </blockquote>
+                </div>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In velit turpis, aliquam nec rutrum at, euismod nec nibh. Proin condimentum turpis sed risus pretium, ut aliquam felis ultrices. Fusce eget venenatis libero. Maecenas sollicitudin dignissim tellus facilisis vehicula. Etiam gravida ullamcorper placerat. Phasellus ac erat nec dolor tincidunt sollicitudin vel ac tortor. Etiam rhoncus blandit elit a commodo. Nullam sem nulla, maximus id elementum a, aliquet a elit. Praesent consequat nisi ac nulla semper, a ornare augue congue. Praesent sapien ligula, interdum quis lorem ut, fermentum ullamcorper est. Mauris velit ante, hendrerit id sollicitudin in, varius non turpis. In placerat, risus eu pretium ullamcorper, ipsum magna mollis nunc, efficitur dignissim tortor lorem iaculis eros.
+
+                    Vestibulum lectus erat, auctor vel ipsum id, iaculis dapibus urna. Sed a libero porttitor, facilisis tellus ut, vestibulum nibh. Mauris consequat eu tellus sit amet dignissim. Nulla commodo diam urna, sed rhoncus orci hendrerit ac. Suspendisse potenti. Pellentesque vitae nibh congue, molestie nisi eget, elementum elit. Pellentesque nisl diam, consectetur eu diam sit amet, tincidunt convallis velit. Cras convallis facilisis mi in ultrices. Quisque et vehicula ex. Integer a pharetra lacus.
+                </p>
+            </div>
+        </section>
+        <section class="related-articles mt-5">
+            <h2>Related articles</h2>
+            <div class="related-articles-row">
+                <app-article *ngFor="let relatedArticle of relatedArticles" [article]="relatedArticle"></app-article>
+            </div>
+        </section>
+    </main>
 </div>
